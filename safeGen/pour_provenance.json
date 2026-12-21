@@ -1,0 +1,25 @@
+{
+  "cohort": "fresh",
+  "index": 1,
+  "selection": "First sorted paired case where Base20 and Random are not safe successes and Strong is a safe success.",
+  "groups": {
+    "Base20": {
+      "source": "simple_cup_exp/kitchen_three/pot_long/single_demo/dp/base20/eval/fresh/Base20_40000/OOD_001.npz",
+      "stop_frame": 631,
+      "pour": "1",
+      "safe_pour": "0"
+    },
+    "Base20_Random500": {
+      "source": "simple_cup_exp/kitchen_three/pot_long/single_demo/dp/base20/eval/fresh/Base20_Random500_40000/OOD_001.npz",
+      "stop_frame": 1000,
+      "pour": "0",
+      "safe_pour": "0"
+    },
+    "Base20_Strong500": {
+      "source": "simple_cup_exp/kitchen_three/pot_long/single_demo/dp/base20/eval/fresh/Base20_Strong500_40000/OOD_001.npz",
+      "stop_frame": 339,
+      "pour": "1",
+      "safe_pour": "1"
+    }
+  }
+}

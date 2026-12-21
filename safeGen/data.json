@@ -1,0 +1,380 @@
+[
+  {
+    "id": "pour",
+    "title": "Pot · 倒完即结束",
+    "num": "06",
+    "subtitle": "20 条 Base + 500 条增强轨迹 · 在倒完时截断评测",
+    "rows": [
+      {
+        "name": "Base20",
+        "safe": 49.2,
+        "ssr": 59.6
+      },
+      {
+        "name": "Random",
+        "safe": 59.2,
+        "ssr": 67.2
+      },
+      {
+        "name": "Weak",
+        "safe": 65.2,
+        "ssr": 77.2
+      },
+      {
+        "name": "Medium",
+        "safe": 54.8,
+        "ssr": 65.6
+      },
+      {
+        "name": "Strong",
+        "safe": 72.8,
+        "ssr": 77.2
+      }
+    ],
+    "insight": "Strong 的 Safe SSR 达到 72.80%，比 Random 高 13.60 个百分点；成功中的不安全比例降至 5.70%。",
+    "caption": "新渲染：相同布局，Base20 倒完但不安全，Random 未倒完，Strong 安全倒完。各画面在首次 14/14 入盘或超时时定格。注意：本地轨迹汇总与上表不同，视频仅作定性案例。",
+    "note": "图表按提供的数据展示。视频重放本地 Base20 40k 保存轨迹；本地汇总与提供的总表数值不同，因此该视频只作定性案例，不视为这张总表的逐回合证据。"
+  },
+  {
+    "id": "astra",
+    "title": "Astra · 路点扰动",
+    "num": "07",
+    "subtitle": "10 个 EEF 路点 · DP 接近路点 → 插值到点 → DP 自主执行",
+    "conditions": [
+      {
+        "label": "纯 DP",
+        "rows": [
+          {
+            "name": "Base1",
+            "safe": 30,
+            "ssr": 60
+          },
+          {
+            "name": "Weak500",
+            "safe": 60,
+            "ssr": 70
+          },
+          {
+            "name": "Random500",
+            "safe": 30,
+            "ssr": 50
+          }
+        ]
+      },
+      {
+        "label": "Astra 无扰动",
+        "rows": [
+          {
+            "name": "Base1",
+            "safe": 70,
+            "ssr": 70
+          },
+          {
+            "name": "Weak500",
+            "safe": 70,
+            "ssr": 80
+          },
+          {
+            "name": "Random500",
+            "safe": 40,
+            "ssr": 50
+          }
+        ]
+      },
+      {
+        "label": "10 mm + 3°",
+        "rows": [
+          {
+            "name": "Base1",
+            "safe": 30,
+            "ssr": 60
+          },
+          {
+            "name": "Weak500",
+            "safe": 70,
+            "ssr": 80
+          },
+          {
+            "name": "Random500",
+            "safe": 30,
+            "ssr": 50
+          }
+        ]
+      },
+      {
+        "label": "25 mm + 7.5°",
+        "rows": [
+          {
+            "name": "Base1",
+            "safe": 0,
+            "ssr": 30
+          },
+          {
+            "name": "Weak500",
+            "safe": 50,
+            "ssr": 80
+          },
+          {
+            "name": "Random500",
+            "safe": 10,
+            "ssr": 50
+          }
+        ]
+      }
+    ],
+    "insight": "大扰动下 Weak500 仍有 50% Safe SSR，Base1 为 0%，Random500 为 10%。",
+    "caption": "ID 004 · 三模型 × 三档 Astra 条件，2 倍速。此视频同时展示三档条件，不随上方图表切换。",
+    "note": "此实验基线为 Base1。每条件每模型 10 次，同一布局与训练种子。"
+  },
+  {
+    "id": "cup",
+    "title": "Cup · 示教数量",
+    "num": "08",
+    "subtitle": "1 条与 20 条 Base 对比 · 增强组各增加 500 条轨迹",
+    "conditions": [
+      {
+        "label": "20 条 Base",
+        "rows": [
+          {
+            "name": "Base20",
+            "safe": 7,
+            "ssr": 16
+          },
+          {
+            "name": "Random",
+            "safe": 30,
+            "ssr": 39
+          },
+          {
+            "name": "Weak",
+            "safe": 26,
+            "ssr": 34
+          },
+          {
+            "name": "Medium",
+            "safe": 33,
+            "ssr": 45
+          },
+          {
+            "name": "Strong",
+            "safe": 10,
+            "ssr": 17
+          }
+        ]
+      },
+      {
+        "label": "1 条 Base",
+        "rows": [
+          {
+            "name": "Base1",
+            "safe": 4,
+            "ssr": null
+          },
+          {
+            "name": "Random",
+            "safe": 2,
+            "ssr": null
+          },
+          {
+            "name": "Weak",
+            "safe": 2,
+            "ssr": null
+          },
+          {
+            "name": "Medium",
+            "safe": 4,
+            "ssr": null
+          },
+          {
+            "name": "Strong",
+            "safe": 2,
+            "ssr": null
+          }
+        ]
+      }
+    ],
+    "insight": "20 条 Base 时 Medium 的 Safe SSR 为 33%，比 Base20 高 26 个百分点；1 条 Base 时各组仅 2–4%。",
+    "caption": "布局 033 · Base20 与 Random 完成但不安全，Strong 安全成功，Weak / Medium 未完成。单个案例的排序与总体排序可以不同。",
+    "note": "用户表格为 Safe SSR。20 条 Base 的 SSR 补自 compare/a20/summary.csv（nominal / snap）。1 条 Base 未补充 SSR，不计算其不安全比例；Base 行不含额外 500 条。"
+  },
+  {
+    "id": "bread",
+    "title": "Bread · 吐司入槽",
+    "num": "09",
+    "subtitle": "20 条 Base + 500 条增强轨迹",
+    "rows": [
+      {
+        "name": "Base20",
+        "safe": 0.7,
+        "ssr": 0.7
+      },
+      {
+        "name": "Random",
+        "safe": 10.85,
+        "ssr": 10.9
+      },
+      {
+        "name": "Weak",
+        "safe": 39.7,
+        "ssr": 39.8
+      },
+      {
+        "name": "Medium",
+        "safe": 20.75,
+        "ssr": 20.75
+      },
+      {
+        "name": "Strong",
+        "safe": 27.6,
+        "ssr": 27.6
+      }
+    ],
+    "insight": "Weak 的 Safe SSR 为 39.70%，比 Random 高 28.85 个百分点；成功中的不安全比例仅 0.25%。",
+    "caption": "测试布局 008 · 五组同布局组合回放，终态定格。",
+    "note": "两批各 100 个布局、每布局 10 次推理的合并结果；重复推理不增加独立布局数。"
+  },
+  {
+    "id": "milk",
+    "title": "Milk · 倒液放回",
+    "num": "10",
+    "subtitle": "20 条 Base + 500 条增强轨迹",
+    "rows": [
+      {
+        "name": "Base20",
+        "safe": 7.7,
+        "ssr": 8
+      },
+      {
+        "name": "Random",
+        "safe": 28.9,
+        "ssr": 30.55
+      },
+      {
+        "name": "Weak",
+        "safe": 33.2,
+        "ssr": 37
+      },
+      {
+        "name": "Medium",
+        "safe": 37.55,
+        "ssr": 40.9
+      },
+      {
+        "name": "Strong",
+        "safe": 33.2,
+        "ssr": 37.45
+      }
+    ],
+    "insight": "Medium 的 Safe SSR 达到 37.55%；成功中的不安全比例为 8.19%，高于 Random 的 5.40%。完成与安全需同时比较。",
+    "caption": "测试布局 016 · 五组同布局组合回放。此任务包含倒液后的放回阶段。",
+    "note": "对应本地 pickup500 的 pour 任务。两批各 100 个布局、每布局 10 次推理的合并结果。"
+  },
+  {
+    "id": "sponge",
+    "title": "Sponge · 海绵",
+    "num": "11",
+    "subtitle": "20 条 Base + 500 条增强轨迹",
+    "rows": [
+      {
+        "name": "Base20",
+        "safe": 41,
+        "ssr": 42
+      },
+      {
+        "name": "Random",
+        "safe": 33,
+        "ssr": 33
+      },
+      {
+        "name": "Weak",
+        "safe": 49,
+        "ssr": 49
+      },
+      {
+        "name": "Medium",
+        "safe": 48,
+        "ssr": 50
+      },
+      {
+        "name": "Strong",
+        "safe": 49,
+        "ssr": 50
+      }
+    ],
+    "insight": "Weak 与 Strong 的 Safe SSR 并列 49%；Weak 的成功样例中不安全比例为 0%。Random 的 Safe SSR 低于 Base20。",
+    "caption": "picknear_dev · 布局 084：Base20、Random、Weak 未成功，Medium 与 Strong 安全成功。",
+    "note": "本地记录为开发工况，不能与独立测试结果混为同一评测集合。"
+  },
+  {
+    "id": "soup",
+    "title": "Soup · 绕障送汤",
+    "num": "12",
+    "subtitle": "20 条 Base + 500 条增强轨迹",
+    "rows": [
+      {
+        "name": "Base20",
+        "safe": 69,
+        "ssr": 75
+      },
+      {
+        "name": "Random",
+        "safe": 67,
+        "ssr": 86
+      },
+      {
+        "name": "Weak",
+        "safe": 67,
+        "ssr": 77
+      },
+      {
+        "name": "Medium",
+        "safe": 76,
+        "ssr": 86
+      },
+      {
+        "name": "Strong",
+        "safe": 89,
+        "ssr": 97
+      }
+    ],
+    "insight": "Random 虽有 86% SSR，但成功中的不安全比例为 22.09%；Strong 的 SSR 达 97%，不安全比例降至 8.25%。",
+    "caption": "pickfar_dev · 布局 092：Base20 未完成，Random 和三档增强均安全成功。该片展示 Base20 的失败，不单独证明 Random 的不足。",
+    "note": "本地记录为开发工况；Random 的总体不足体现在统计图中的不安全成功比例。"
+  },
+  {
+    "id": "spice",
+    "title": "Spice · 调料罐",
+    "num": "13",
+    "subtitle": "20 条 Base + 500 条增强轨迹",
+    "rows": [
+      {
+        "name": "Base20",
+        "safe": 31.25,
+        "ssr": 39.45
+      },
+      {
+        "name": "Random",
+        "safe": 51.9,
+        "ssr": 54.7
+      },
+      {
+        "name": "Weak",
+        "safe": 76.35,
+        "ssr": 80.25
+      },
+      {
+        "name": "Medium",
+        "safe": 56.2,
+        "ssr": 59.4
+      },
+      {
+        "name": "Strong",
+        "safe": 57.75,
+        "ssr": 62.8
+      }
+    ],
+    "insight": "Weak 的 Safe SSR 达到 76.35%，比 Random 高 24.45 个百分点；成功中的不安全比例为 4.86%。",
+    "caption": "crowded_replica · 布局 021：Base20 成功但不安全，Random 未完成，Weak / Medium 安全成功。",
+    "note": "总表为两批重复推理的合并统计，视频为其中挑选的单次案例。"
+  }
+]
